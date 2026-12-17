@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Präsis">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="../manifest.webmanifest">
+<title>Zellatmung kompakt</title>
+<!-- 2026-12-17 19:17 (Berlin), Claude: Kompakt-Lernzettel Bio Q1 Zellatmung für die Klausur am 18.12.2026, Aufbau wie Neurobiologie kompakt -->
+<style>
+:root{
+  --bg:#000;--card:#1c1c1e;--card2:#2c2c2e;--sep:#38383a;--ink:#fff;--ink2:#a1a1a8;--grid:#3a3a3c;
+  --blue:#0a84ff;--green:#30d158;--red:#ff453a;--orange:#ff9f0a;--purple:#bf5af2;--yellow:#ffd60a;--bar:rgba(18,18,20,.82);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,Roboto,sans-serif;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#f2f2f7;--card:#fff;--card2:#efeff4;--sep:#d1d1d6;--ink:#000;--ink2:#6c6c70;--grid:#d1d1d6;
+  --blue:#007aff;--green:#1f8a3b;--red:#d70015;--orange:#b25000;--purple:#8944ab;--yellow:#8a6d00;--bar:rgba(249,249,249,.85);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(58px + env(safe-area-inset-top))}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font);-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
+h1,h2,h3{margin:0;letter-spacing:-.01em}
+p{margin:.4em 0} ul,ol{margin:.3em 0;padding-left:1.2em} li{margin:.15em 0}
+b{font-weight:600}
+a{color:var(--blue)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:6px}
+
+header{position:sticky;top:0;z-index:10;background:var(--bar);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid var(--sep);padding-top:env(safe-area-inset-top)}
+.hb{display:flex;align-items:center;gap:8px;padding:8px max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left))}
+.jump{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.jump::-webkit-scrollbar{display:none}
+.jump a{flex:none;text-decoration:none;color:var(--ink);background:var(--card2);border-radius:999px;padding:6px 12px;font-size:.84rem;font-weight:500;min-height:34px;display:flex;align-items:center;gap:6px}
+.jump a i{font-style:normal;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:.7rem;font-weight:700;color:#fff}
+.jump a.on{background:var(--blue);color:#fff}
+.tg{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--blue);background:var(--card2)}
+.tg svg{width:18px;height:18px}
+
+main{padding:14px max(16px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));max-width:1400px;margin:0 auto}
+.top h1{font-size:1.7rem;margin:6px 0 2px}
+.top .sub{color:var(--ink2);font-size:.9rem;margin:0 0 14px}
+
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px;margin:0 0 16px}
+.num{background:var(--card);border-radius:12px;padding:9px 12px}
+.num b{display:block;font-size:1.2rem;font-variant-numeric:tabular-nums;line-height:1.2}
+.num span{font-size:.75rem;color:var(--ink2);line-height:1.3;display:block}
+
+.cols{column-count:1;column-gap:14px}
+.card{background:var(--card);border-radius:14px;padding:14px 16px 12px;margin:0 0 14px;break-inside:avoid;-webkit-column-break-inside:avoid;display:inline-block;width:100%}
+.card.split{break-inside:auto;display:block}
+.sec{display:flex;align-items:center;gap:10px;margin:0 0 8px}
+.sec .n{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-weight:700;font-size:.9rem;color:#fff}
+.sec h2{font-size:1.12rem;line-height:1.25}
+.kern{font-size:.95rem;margin:0 0 8px;color:var(--ink)}
+h3{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2);font-weight:600;margin:12px 0 4px}
+
+ol.chain{list-style:none;padding:0;margin:6px 0;counter-reset:c}
+ol.chain li{counter-increment:c;position:relative;padding:4px 0 4px 30px;margin:0;border-top:.5px solid var(--sep)}
+ol.chain li:first-child{border-top:0}
+ol.chain li::before{content:counter(c);position:absolute;left:0;top:6px;width:20px;height:20px;border-radius:50%;background:var(--card2);color:var(--ink2);font-size:.72rem;font-weight:700;line-height:20px;text-align:center}
+.arrow{background:var(--card2);border-radius:10px;padding:8px 12px;margin:6px 0;line-height:1.7;font-size:.92rem}
+.arrow b{color:var(--blue)}
+.eq{background:var(--card2);border-radius:10px;padding:8px 12px;margin:6px 0;font-size:.92rem;line-height:1.6;font-variant-numeric:tabular-nums}
+
+.tbl{overflow-x:auto;margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{overflow-wrap:normal;word-break:normal;-webkit-hyphens:auto;hyphens:auto;padding:5px 8px 5px 0;text-align:left;vertical-align:top;border-bottom:.5px solid var(--sep);line-height:1.4}
+th{font-size:.74rem;font-weight:600;color:var(--ink2)}
+tr:last-child td{border-bottom:0}
+tr.sum td{font-weight:700;border-top:1px solid var(--ink2)}
+
+.box{background:var(--card2);border-radius:10px;padding:8px 12px;margin:8px 0;border-left:3px solid var(--blue);font-size:.92rem}
+.box>b:first-child{display:block;font-size:.74rem;text-transform:uppercase;letter-spacing:.04em;color:var(--blue)}
+.box.trap{border-left-color:var(--red)} .box.trap>b:first-child{color:var(--red)}
+.box.tip{border-left-color:var(--orange)} .box.tip>b:first-child{color:var(--orange)}
+.box ul{padding-left:1.1em}
+
+.atp{color:var(--orange);font-weight:600}.nad{color:var(--green);font-weight:600}.co2{color:var(--ink2);font-weight:600}.o2{color:var(--blue);font-weight:600}.h{color:var(--purple);font-weight:600}
+
+.today{border:1px solid var(--blue)}
+label.ck{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:.5px solid var(--sep);cursor:pointer;min-height:40px}
+label.ck:first-of-type{border-top:0}
+label.ck input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--green)}
+label.ck input:checked+span{color:var(--ink2);text-decoration:line-through}
+
+figure{margin:6px 0}
+figure svg{width:100%;height:auto;display:block;border-radius:10px;background:var(--bg)}
+figcaption{font-size:.76rem;color:var(--ink2);margin-top:3px}
+svg .lb{font:600 11px var(--font);fill:var(--ink)} svg .tx{font:10px var(--font);fill:var(--ink2)}
+svg .bx{fill:var(--card2);stroke:var(--sep)}
+
+.quiz{display:grid;grid-template-columns:1fr;gap:8px;margin-top:4px}
+details{background:var(--card2);border-radius:10px;padding:0 12px}
+details>summary{list-style:none;cursor:pointer;padding:10px 0;font-weight:500;display:flex;gap:8px;align-items:flex-start;min-height:44px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"?";flex:none;width:20px;height:20px;border-radius:50%;background:var(--blue);color:#fff;font-size:.72rem;font-weight:700;line-height:20px;text-align:center;margin-top:1px}
+details[open]>summary::before{content:"✓";background:var(--green)}
+details>div{padding:0 0 10px 28px;color:var(--ink2);font-size:.92rem}
+details>div b{color:var(--ink)}
+.qh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.btn{background:var(--card2);color:var(--blue);border-radius:9px;padding:6px 12px;font-size:.84rem;font-weight:500;min-height:34px}
+
+.foot{color:var(--ink2);font-size:.78rem;text-align:center;margin-top:8px}
+
+@media (orientation:landscape) and (min-width:640px){.cols{column-count:2}.quiz{grid-template-columns:1fr 1fr}}
+@media (orientation:landscape) and (min-width:1100px){.cols{column-count:3}.quiz{grid-template-columns:1fr 1fr 1fr}}
+@media (orientation:portrait) and (min-width:740px){.cols{column-count:2}.quiz{grid-template-columns:1fr 1fr}}
+@media (orientation:landscape) and (max-height:500px){
+  body{font-size:14px}
+  .top h1{font-size:1.35rem;margin-top:2px}
+  .top .sub{margin-bottom:10px}
+  .hb{padding-top:5px;padding-bottom:5px}
+  .jump a{min-height:30px;padding:4px 10px;font-size:.8rem}
+  .tg{width:30px;height:30px}
+  .num{padding:6px 10px} .num b{font-size:1.05rem}
+  .card{padding:11px 13px 9px}
+  html{scroll-padding-top:calc(46px + env(safe-area-inset-top))}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+  header,.qh .btn{display:none}
+  :root,:root[data-theme]{--bg:#fff;--card:#fff;--card2:#f2f2f2;--ink:#000;--ink2:#444;--sep:#bbb}
+  .cols{column-count:2}
+  details>div{display:block}
+}
+</style>
+</head>
+<body>
+<header><div class="hb">
+  <nav class="jump" id="jump" aria-label="Themen">
+    <a href="#heute"><i style="background:var(--blue)">!</i>Heute</a>
+    <a href="#t0"><i style="background:var(--yellow);color:#000">0</i>Überblick</a>
+    <a href="#t1"><i style="background:var(--orange)">1</i>Glykolyse</a>
+    <a href="#t2"><i style="background:var(--purple)">2</i>Ox. Decarb.</a>
+    <a href="#t3"><i style="background:var(--green)">3</i>Citratzyklus</a>
+    <a href="#t4"><i style="background:var(--blue)">4</i>Atmungskette</a>
+    <a href="#t5"><i style="background:var(--orange)">5</i>Bilanz</a>
+    <a href="#t6"><i style="background:var(--red)">6</i>Gärung</a>
+    <a href="#t7"><i style="background:var(--purple)">7</i>Versuche</a>
+    <a href="#abfrage"><i style="background:var(--yellow);color:#000">?</i>Abfrage</a>
+  </nav>
+  <button class="tg" id="theme" aria-label="Hell oder dunkel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+</div></header>
+
+<main>
+<div class="top">
+  <h1>Zellatmung kompakt</h1>
+  <p class="sub">Bio Q1 · Klausur Fr, 18.12. · Glykolyse, oxidative Decarboxylierung, Citratzyklus, Atmungskette, Milchsäuregärung</p>
+</div>
+
+<div class="nums" aria-label="Zahlen zum Merken">
+  <div class="num"><b>2 ATP</b><span>netto Glykolyse (4 gebildet, 2 investiert)</span></div>
+  <div class="num"><b>2 Pyruvat</b><span>je C₃, aus 1 Glucose (C₆)</span></div>
+  <div class="num"><b>2 CO₂ · 2 NADH</b><span>ox. Decarboxylierung pro Glucose</span></div>
+  <div class="num"><b>3 · 1 · 1 · 2</b><span>pro Citratzyklus-Runde: NADH · FADH₂ · ATP · CO₂</span></div>
+  <div class="num"><b>≈ 3 / ≈ 2</b><span>ATP pro NADH / pro FADH₂</span></div>
+  <div class="num"><b>36–38 ATP</b><span>aerob pro Glucose (Schulbuch)</span></div>
+  <div class="num"><b>2 ATP</b><span>Milchsäuregärung pro Glucose</span></div>
+  <div class="num"><b>6 CO₂</b><span>pro Glucose: 2 + 4</span></div>
+  <div class="num"><b>O₂</b><span>letzter Elektronenakzeptor → H₂O</span></div>
+  <div class="num"><b>2870 kJ</b><span>frei pro mol Glucose</span></div>
+</div>
+
+<div class="cols">
+
+<!-- HEUTE -->
+<section class="card today" id="heute">
+  <div class="sec"><span class="n" style="background:var(--blue)">!</span><h2>Heute 30 Minuten, morgen 10</h2></div>
+  <p class="kern">Reihenfolge so lassen. Wenn du nur 30 Minuten machst, dann genau die.</p>
+  <label class="ck"><input type="checkbox" data-k="h1"><span><b>10 min:</b> Überblick (Karte 0) und die <b>Bilanz-Tabelle</b> (Karte 5). Wer Ort und Bilanz jedes Schritts kann, hat die Hälfte der Punkte.</span></label>
+  <label class="ck"><input type="checkbox" data-k="h2"><span><b>10 min:</b> <b>Atmungskette</b> (Karte 4) und <b>Milchsäuregärung</b> (Karte 6), das sind die Erklär-Aufgaben.</span></label>
+  <label class="ck"><input type="checkbox" data-k="h3"><span><b>10 min:</b> <b>Abfrage</b> unten durchtippen, was hängt, nochmal lesen.</span></label>
+  <label class="ck"><input type="checkbox" data-k="h4"><span><b>Morgen früh:</b> Bilanz-Tabelle einmal aus dem Kopf aufschreiben und mit Karte 5 vergleichen.</span></label>
+  <div class="box tip"><b>So wird aus einer 2 eine 1</b>
+    Bei jedem Schritt immer dieselben vier Dinge nennen: <b>Ort</b> · <b>was rein, was raus (mit Anzahl)</b> · <b>Energie (ATP, NADH + H⁺, FADH₂)</b> · <b>Sinn</b>. Und die Fachbegriffe hinschreiben, nicht umschreiben (Substratkettenphosphorylierung, Protonengradient, ATP-Synthase, Chemiosmose). Lehrer ziehen genau da Punkte ab, wo „eigentlich alles richtig“ war, aber der Begriff fehlt.</div>
+  <h3>Operatoren</h3>
+  <div class="tbl"><table>
+    <tr><td><b>nenne</b></td><td>nur aufzählen, keine Erklärung</td></tr>
+    <tr><td><b>beschreibe</b></td><td>Ablauf in Schritten, ohne Warum</td></tr>
+    <tr><td><b>erkläre</b></td><td>warum, Ursache → Folge</td></tr>
+    <tr><td><b>erläutere</b></td><td>erklären plus Beispiel oder Material</td></tr>
+    <tr><td><b>vergleiche</b></td><td>Gemeinsamkeiten und Unterschiede nach Kriterien (Ort, O₂, ATP, Produkte)</td></tr>
+    <tr><td><b>werte aus / deute</b></td><td>Material beschreiben, dann mit Fachwissen erklären</td></tr>
+  </table></div>
+</section>
+
+<!-- 0 ÜBERBLICK -->
+<section class="card" id="t0">
+  <div class="sec"><span class="n" style="background:var(--yellow);color:#000">0</span><h2>Überblick: Zellatmung</h2></div>
+  <p class="kern">Die Zelle baut <b>Glucose</b> schrittweise ab und speichert die Energie in <span class="atp">ATP</span>. Mit O₂ (aerob) viel ATP, ohne O₂ (anaerob, Gärung) nur wenig.</p>
+  <div class="eq"><b>C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O</b> &nbsp;+ Energie (ATP)<br><span style="color:var(--ink2);font-size:.85rem">genauer: C₆H₁₂O₆ + 6 O₂ + 6 H₂O → 6 CO₂ + 12 H₂O</span></div>
+  <figure><svg viewBox="0 0 360 300" role="img" aria-label="Ablauf der Zellatmung: Glucose über Glykolyse zu Pyruvat, dann mit Sauerstoff ins Mitochondrium, ohne Sauerstoff Milchsäuregärung">
+    <rect x="125" y="6" width="110" height="26" rx="7" class="bx"/><text x="180" y="23" class="lb" text-anchor="middle">Glucose (C₆)</text>
+    <line x1="180" y1="32" x2="180" y2="46" stroke="var(--ink2)" stroke-width="1.5"/>
+    <rect x="125" y="46" width="110" height="26" rx="7" fill="var(--orange)" fill-opacity=".25" stroke="var(--orange)"/><text x="180" y="63" class="lb" text-anchor="middle">Glykolyse</text>
+    <text x="242" y="57" class="tx">Cytoplasma</text><text x="242" y="69" class="tx">+2 ATP, +2 NADH</text>
+    <line x1="180" y1="72" x2="180" y2="86" stroke="var(--ink2)" stroke-width="1.5"/>
+    <rect x="125" y="86" width="110" height="26" rx="7" class="bx"/><text x="180" y="103" class="lb" text-anchor="middle">2 Pyruvat (C₃)</text>
+    <line x1="150" y1="112" x2="75" y2="148" stroke="var(--red)" stroke-width="1.5"/><text x="88" y="128" class="tx">ohne O₂</text>
+    <line x1="210" y1="112" x2="275" y2="148" stroke="var(--blue)" stroke-width="1.5"/><text x="250" y="128" class="tx">mit O₂</text>
+    <rect x="8" y="148" width="134" height="26" rx="7" fill="var(--red)" fill-opacity=".22" stroke="var(--red)"/><text x="75" y="165" class="lb" text-anchor="middle">Milchsäuregärung</text>
+    <line x1="75" y1="174" x2="75" y2="190" stroke="var(--ink2)" stroke-width="1.5"/>
+    <rect x="8" y="190" width="134" height="26" rx="7" class="bx"/><text x="75" y="207" class="lb" text-anchor="middle">2 Lactat</text>
+    <text x="75" y="232" class="tx" text-anchor="middle">NAD⁺ wird zurückgewonnen</text><text x="75" y="245" class="tx" text-anchor="middle">gesamt nur 2 ATP</text>
+    <rect x="196" y="140" width="158" height="154" rx="10" fill="none" stroke="var(--ink2)" stroke-dasharray="4 4"/><text x="348" y="290" class="tx" text-anchor="end">Mitochondrium</text>
+    <rect x="206" y="148" width="138" height="26" rx="7" fill="var(--purple)" fill-opacity=".22" stroke="var(--purple)"/><text x="275" y="165" class="lb" text-anchor="middle">ox. Decarboxylierung</text>
+    <line x1="275" y1="174" x2="275" y2="188" stroke="var(--ink2)" stroke-width="1.5"/>
+    <rect x="206" y="188" width="138" height="26" rx="7" fill="var(--green)" fill-opacity=".22" stroke="var(--green)"/><text x="275" y="205" class="lb" text-anchor="middle">Citratzyklus</text>
+    <line x1="275" y1="214" x2="275" y2="228" stroke="var(--ink2)" stroke-width="1.5"/>
+    <rect x="206" y="228" width="138" height="26" rx="7" fill="var(--blue)" fill-opacity=".22" stroke="var(--blue)"/><text x="275" y="245" class="lb" text-anchor="middle">Atmungskette</text>
+    <text x="275" y="272" class="lb" text-anchor="middle" style="fill:var(--orange)">≈ 34 ATP</text>
+    <text x="200" y="168" class="tx" text-anchor="end">CO₂</text><text x="200" y="208" class="tx" text-anchor="end">CO₂</text><text x="200" y="248" class="tx" text-anchor="end">O₂ → H₂O</text>
+  </svg><figcaption>Matrix: ox. Decarboxylierung und Citratzyklus. Innere Membran: Atmungskette.</figcaption></figure>
+  <div class="tbl"><table>
+    <tr><th>Schritt</th><th>Ort</th><th>O₂ nötig?</th></tr>
+    <tr><td>Glykolyse</td><td>Cytoplasma (Cytosol)</td><td>nein</td></tr>
+    <tr><td>ox. Decarboxylierung</td><td>Mitochondrien-<b>Matrix</b></td><td>indirekt</td></tr>
+    <tr><td>Citratzyklus</td><td>Mitochondrien-<b>Matrix</b></td><td>indirekt</td></tr>
+    <tr><td>Atmungskette</td><td><b>innere</b> Mitochondrienmembran</td><td>ja, direkt</td></tr>
+    <tr><td>Milchsäuregärung</td><td>Cytoplasma</td><td>nein</td></tr>
+  </table></div>
+  <h3>Drei Werkzeuge, ohne die nichts geht</h3>
+  <ul>
+    <li><span class="atp">ATP</span> = Energiewährung. <b>ATP + H₂O → ADP + Pᵢ</b> + Energie. Vorrat klein, muss ständig nachgebildet werden.</li>
+    <li><span class="nad">NAD⁺</span> = Elektronen-Taxi. Nimmt 2 e⁻ und 2 H⁺ auf → <b>NADH + H⁺</b> (reduziert, beladen). <b>FAD → FADH₂</b> genauso. Abgeladen werden sie in der Atmungskette.</li>
+    <li><b>Enzyme</b> = Biokatalysatoren (Proteine). Senken die <b>Aktivierungsenergie</b>, werden nicht verbraucht, substrat- und wirkungsspezifisch, Substrat bindet am <b>aktiven Zentrum</b> (Enzym-Substrat-Komplex).</li>
+  </ul>
+  <div class="box"><b>Redox in einem Satz</b><b>Oxidation</b> = Elektronen (mit H) abgeben, <b>Reduktion</b> = aufnehmen. Glucose wird zu CO₂ <b>oxidiert</b>, O₂ wird zu H₂O <b>reduziert</b>.</div>
+  <h3>Mitochondrium</h3>
+  <p><b>Außenmembran</b> · <b>Intermembranraum</b> · <b>Innenmembran</b> mit <b>Cristae</b> (Falten = mehr Fläche für Atmungskette und ATP-Synthase = mehr ATP) · <b>Matrix</b> (Citratzyklus, eigene DNA, Ribosomen).</p>
+</section>
+
+<!-- 1 GLYKOLYSE -->
+<section class="card" id="t1">
+  <div class="sec"><span class="n" style="background:var(--orange)">1</span><h2>Glykolyse</h2></div>
+  <p class="kern">Erster Schritt des Glucoseabbaus, im <b>Cytoplasma</b>, braucht <b>keinen</b> Sauerstoff. Spaltet Glucose (C₆) in <b>2 Pyruvat</b> (C₃).</p>
+  <h3>Ablauf in 2 Phasen</h3>
+  <ol class="chain">
+    <li><b>Investition:</b> Glucose wird zweimal mit ATP phosphoryliert → Fructose-1,6-bisphosphat. <span class="atp">−2 ATP</span>. Schlüsselenzym: <b>Phosphofructokinase</b> (wird durch viel ATP gehemmt).</li>
+    <li><b>Spaltung:</b> C₆ zerfällt in <b>2 C₃</b> (Glycerinaldehyd-3-phosphat). Ab hier läuft alles <b>doppelt</b>.</li>
+    <li><b>Oxidation:</b> jedes C₃ gibt Elektronen ab: <span class="nad">NAD⁺ → NADH + H⁺</span> (2×).</li>
+    <li><b>Ernte:</b> Phosphatgruppen werden direkt auf ADP übertragen = <b>Substratkettenphosphorylierung</b>. <span class="atp">+4 ATP</span>, dabei 2 H₂O abgespalten → <b>2 Pyruvat</b>.</li>
+  </ol>
+  <div class="eq"><b>Glucose + 2 NAD⁺ + 2 ADP + 2 Pᵢ<br>→ 2 Pyruvat + 2 NADH + 2 H⁺ + 2 ATP + 2 H₂O</b></div>
+  <div class="tbl"><table>
+    <tr><th>Bilanz pro Glucose</th><th></th></tr>
+    <tr><td>Stoff</td><td>1 Glucose (C₆) → 2 Pyruvat (C₃)</td></tr>
+    <tr><td>Energie</td><td>4 ATP gebildet − 2 investiert = <span class="atp">2 ATP netto</span></td></tr>
+    <tr><td>Elektronen</td><td><span class="nad">2 NADH + H⁺</span></td></tr>
+    <tr><td>CO₂</td><td>keins</td></tr>
+  </table></div>
+  <div class="box trap"><b>Fallen</b><ul>
+    <li>„Netto 2 ATP“, nicht 4. Immer sagen: 4 gebildet, 2 investiert.</li>
+    <li>Glykolyse braucht kein O₂, aber sie braucht <b>NAD⁺</b>. Ist das alle, stoppt sie (→ Gärung, Karte 6).</li>
+    <li>In der Glykolyse entsteht <b>kein CO₂</b>.</li></ul></div>
+</section>
+
+<!-- 2 OXIDATIVE DECARBOXYLIERUNG -->
+<section class="card" id="t2">
+  <div class="sec"><span class="n" style="background:var(--purple)">2</span><h2>Oxidative Decarboxylierung</h2></div>
+  <p class="kern">Verbindungsschritt: Pyruvat wird in die <b>Mitochondrien-Matrix</b> transportiert und zu <b>Acetyl-CoA</b> (C₂) umgebaut. Enzym: Pyruvat-Dehydrogenase-Komplex.</p>
+  <h3>Der Name erklärt alles, drei Dinge in einem Schritt</h3>
+  <ol class="chain">
+    <li><b>Decarboxylierung:</b> CO₂ wird abgespalten. C₃ → C₂. <span class="co2">+1 CO₂</span></li>
+    <li><b>Oxidation:</b> Elektronen an NAD⁺. <span class="nad">NAD⁺ → NADH + H⁺</span></li>
+    <li><b>Aktivierung:</b> der C₂-Rest (Acetylgruppe) wird an <b>Coenzym A</b> gehängt → <b>Acetyl-CoA</b>.</li>
+  </ol>
+  <div class="eq"><b>Pyruvat + NAD⁺ + CoA → Acetyl-CoA + CO₂ + NADH + H⁺</b></div>
+  <div class="tbl"><table>
+    <tr><th></th><th>pro Pyruvat</th><th>pro Glucose (×2)</th></tr>
+    <tr><td>Acetyl-CoA</td><td>1</td><td>2</td></tr>
+    <tr><td>CO₂</td><td>1</td><td>2</td></tr>
+    <tr><td>NADH + H⁺</td><td>1</td><td>2</td></tr>
+    <tr><td>ATP</td><td>0</td><td>0</td></tr>
+  </table></div>
+  <div class="box trap"><b>Fallen</b><ul>
+    <li>Hier entsteht das <b>erste CO₂</b>, kein ATP.</li>
+    <li>Immer „pro Glucose“ verdoppeln: aus 1 Glucose kommen <b>2</b> Pyruvat.</li></ul></div>
+</section>
+
+<!-- 3 CITRATZYKLUS -->
+<section class="card" id="t3">
+  <div class="sec"><span class="n" style="background:var(--green)">3</span><h2>Citratzyklus</h2></div>
+  <p class="kern">Kreisprozess in der <b>Matrix</b>. Der C₂-Rest wird komplett zu <b>2 CO₂</b> abgebaut, die Elektronen landen in <span class="nad">NADH</span> und <span class="nad">FADH₂</span>. Kaum ATP direkt, er ist der <b>Elektronenlieferant</b> für die Atmungskette.</p>
+  <h3>Eine Runde (C-Zahlen merken)</h3>
+  <ol class="chain">
+    <li><b>Acetyl-CoA (C₂) + Oxalacetat (C₄) → Citrat (C₆)</b>. CoA wird frei.</li>
+    <li>Citrat → <b>α-Ketoglutarat (C₅)</b>: <span class="co2">CO₂</span> + <span class="nad">NADH + H⁺</span></li>
+    <li>→ <b>Succinyl-CoA (C₄)</b>: <span class="co2">CO₂</span> + <span class="nad">NADH + H⁺</span></li>
+    <li>→ <b>Succinat (C₄)</b>: <span class="atp">1 ATP</span> (über GTP, Substratkettenphosphorylierung)</li>
+    <li>→ <b>Fumarat</b>: <span class="nad">FADH₂</span></li>
+    <li>→ <b>Malat</b> (+ H₂O) → <b>Oxalacetat</b>: <span class="nad">NADH + H⁺</span>. Oxalacetat steht wieder bereit, der Kreis schließt sich.</li>
+  </ol>
+  <div class="tbl"><table>
+    <tr><th></th><th>pro Runde</th><th>pro Glucose (2 Runden)</th></tr>
+    <tr><td>CO₂</td><td>2</td><td>4</td></tr>
+    <tr><td>NADH + H⁺</td><td>3</td><td>6</td></tr>
+    <tr><td>FADH₂</td><td>1</td><td>2</td></tr>
+    <tr><td>ATP (GTP)</td><td>1</td><td>2</td></tr>
+  </table></div>
+  <div class="box tip"><b>Eselsbrücke</b>„<b>3-1-1-2</b>“: 3 NADH, 1 FADH₂, 1 ATP, 2 CO₂ pro Runde. Und: <b>Oxalacetat</b> ist Start und Ende, es wird nicht verbraucht.</div>
+  <div class="box trap"><b>Fallen</b><ul>
+    <li>Der Citratzyklus braucht <b>kein O₂ direkt</b>, stoppt aber ohne O₂, weil dann kein NAD⁺ aus der Atmungskette zurückkommt.</li>
+    <li>Pro Glucose läuft er <b>zweimal</b>.</li></ul></div>
+</section>
+
+<!-- 4 ATMUNGSKETTE -->
+<section class="card" id="t4">
+  <div class="sec"><span class="n" style="background:var(--blue)">4</span><h2>Atmungskette und ATP-Synthase</h2></div>
+  <p class="kern">An der <b>inneren Mitochondrienmembran</b>. Hier wird fast das ganze ATP gemacht, und hier wird der <b>Sauerstoff</b> gebraucht.</p>
+  <figure><svg viewBox="0 0 360 236" role="img" aria-label="Atmungskette in der inneren Mitochondrienmembran mit Protonenpumpen und ATP-Synthase">
+    <text x="8" y="16" class="lb">Intermembranraum</text><text x="8" y="29" class="tx">viele H⁺, positiv</text>
+    <rect x="0" y="84" width="360" height="40" fill="var(--yellow)" fill-opacity=".12"/>
+    <line x1="0" y1="84" x2="360" y2="84" stroke="var(--yellow)" stroke-opacity=".6"/><line x1="0" y1="124" x2="360" y2="124" stroke="var(--yellow)" stroke-opacity=".6"/>
+    <text x="8" y="228" class="lb">Matrix</text><text x="56" y="228" class="tx">wenige H⁺</text>
+    <rect x="22" y="74" width="40" height="60" rx="8" fill="var(--blue)" fill-opacity=".35" stroke="var(--blue)"/><text x="42" y="108" class="lb" text-anchor="middle">I</text>
+    <rect x="76" y="96" width="34" height="38" rx="8" fill="var(--blue)" fill-opacity=".2" stroke="var(--blue)"/><text x="93" y="119" class="lb" text-anchor="middle">II</text>
+    <rect x="126" y="74" width="40" height="60" rx="8" fill="var(--blue)" fill-opacity=".35" stroke="var(--blue)"/><text x="146" y="108" class="lb" text-anchor="middle">III</text>
+    <rect x="184" y="74" width="40" height="60" rx="8" fill="var(--blue)" fill-opacity=".35" stroke="var(--blue)"/><text x="204" y="108" class="lb" text-anchor="middle">IV</text>
+    <path d="M62 112 L76 112 M110 112 L126 112 M166 104 L184 104" stroke="var(--yellow)" stroke-width="2" stroke-dasharray="3 3"/>
+    <text x="118" y="94" class="tx" text-anchor="middle" style="fill:var(--yellow)">e⁻ →</text>
+    <path d="M42 74 L42 46" stroke="var(--purple)" stroke-width="2" marker-end="url(#ah)"/><path d="M146 74 L146 46" stroke="var(--purple)" stroke-width="2" marker-end="url(#ah)"/><path d="M204 74 L204 46" stroke="var(--purple)" stroke-width="2" marker-end="url(#ah)"/>
+    <text x="42" y="40" class="lb" text-anchor="middle" style="fill:var(--purple)">H⁺</text><text x="146" y="40" class="lb" text-anchor="middle" style="fill:var(--purple)">H⁺</text><text x="204" y="40" class="lb" text-anchor="middle" style="fill:var(--purple)">H⁺</text>
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--purple)"/></marker><marker id="ao" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--orange)"/></marker></defs>
+    <text x="42" y="152" class="tx" text-anchor="middle">NADH + H⁺</text><text x="42" y="164" class="tx" text-anchor="middle">→ NAD⁺</text>
+    <text x="93" y="152" class="tx" text-anchor="middle">FADH₂</text><text x="93" y="164" class="tx" text-anchor="middle">→ FAD</text>
+    <text x="204" y="152" class="tx" text-anchor="middle" style="fill:var(--blue)">½ O₂ + 2 H⁺</text><text x="204" y="164" class="tx" text-anchor="middle" style="fill:var(--blue)">→ H₂O</text>
+    <rect x="276" y="70" width="44" height="64" rx="10" fill="var(--orange)" fill-opacity=".3" stroke="var(--orange)"/>
+    <circle cx="298" cy="160" r="20" fill="var(--orange)" fill-opacity=".3" stroke="var(--orange)"/>
+    <text x="298" y="106" class="tx" text-anchor="middle" style="fill:var(--ink)">ATP-</text><text x="298" y="118" class="tx" text-anchor="middle" style="fill:var(--ink)">Synthase</text>
+    <path d="M298 30 L298 66" stroke="var(--purple)" stroke-width="2" marker-end="url(#ah)"/><text x="310" y="40" class="lb" style="fill:var(--purple)">H⁺</text>
+    <text x="298" y="196" class="lb" text-anchor="middle" style="fill:var(--orange)">ADP + Pᵢ → ATP</text>
+  </svg><figcaption>I, III, IV pumpen H⁺ nach außen. II pumpt nicht. H⁺ strömen durch die ATP-Synthase zurück.</figcaption></figure>
+  <h3>Ablauf in 5 Schritten</h3>
+  <ol class="chain">
+    <li><span class="nad">NADH + H⁺</span> gibt seine Elektronen an <b>Komplex I</b> ab, <span class="nad">FADH₂</span> an <b>Komplex II</b>. NAD⁺ und FAD sind wieder frei.</li>
+    <li>Die Elektronen wandern über die Komplexe (I → III → IV) und geben dabei <b>schrittweise Energie</b> ab.</li>
+    <li>Mit dieser Energie <b>pumpen</b> I, III und IV <span class="h">H⁺</span> aus der Matrix in den <b>Intermembranraum</b> → <b>Protonengradient</b> (Konzentrations- und Ladungsunterschied).</li>
+    <li>Am Ende nimmt <span class="o2">O₂</span> die Elektronen und H⁺ auf → <b>H₂O</b>. O₂ ist der <b>letzte Elektronenakzeptor</b>.</li>
+    <li>H⁺ strömen durch die <b>ATP-Synthase</b> zurück in die Matrix (wie Wasser durch eine Turbine) und treiben sie an: <span class="atp">ADP + Pᵢ → ATP</span>. Das heißt <b>Chemiosmose</b> bzw. <b>oxidative Phosphorylierung</b>.</li>
+  </ol>
+  <div class="box"><b>Warum Treppe statt Knall?</b>Würden die Elektronen direkt auf O₂ springen, wäre das wie Knallgas: die Energie ginge als Hitze verloren. In kleinen Stufen kann die Zelle sie nutzen.</div>
+  <ul>
+    <li><b>1 NADH ≈ 3 ATP</b>, <b>1 FADH₂ ≈ 2 ATP</b>: FADH₂ gibt erst bei II ab, und II pumpt keine H⁺.</li>
+    <li><b>Ohne O₂</b> staut sich alles: Elektronen werden nicht abgenommen, kein Gradient, kein ATP, und NADH bleibt beladen → kein NAD⁺ für Citratzyklus und ox. Decarboxylierung.</li>
+  </ul>
+  <div class="box trap"><b>Fallen</b><ul>
+    <li>Die Elektronen machen <b>nicht direkt</b> ATP. Sie pumpen H⁺, erst der <b>H⁺-Rückstrom</b> treibt die ATP-Synthase.</li>
+    <li>H⁺ werden in den <b>Intermembranraum</b> gepumpt, nicht ins Cytoplasma, nicht in die Matrix.</li>
+    <li>O₂ wird <b>nur hier</b> gebraucht, und das Wasser entsteht hier. Das CO₂ kommt <b>nicht</b> aus der Atmungskette.</li></ul></div>
+</section>
+
+<!-- 5 BILANZ -->
+<section class="card" id="t5">
+  <div class="sec"><span class="n" style="background:var(--orange)">5</span><h2>Gesamtbilanz pro Glucose</h2></div>
+  <p class="kern">Die wichtigste Tabelle. Einmal aus dem Kopf aufschreiben können.</p>
+  <div class="tbl"><table>
+    <tr><th>Schritt</th><th>ATP direkt</th><th>NADH + H⁺</th><th>FADH₂</th><th>CO₂</th></tr>
+    <tr><td>Glykolyse</td><td>2</td><td>2</td><td>–</td><td>–</td></tr>
+    <tr><td>ox. Decarb.</td><td>–</td><td>2</td><td>–</td><td>2</td></tr>
+    <tr><td>Citratzyklus</td><td>2</td><td>6</td><td>2</td><td>4</td></tr>
+    <tr class="sum"><td>Summe</td><td>4</td><td>10</td><td>2</td><td>6</td></tr>
+  </table></div>
+  <h3>Was die Atmungskette daraus macht</h3>
+  <div class="eq">10 NADH × 3 = 30 ATP<br>2 FADH₂ × 2 = 4 ATP<br>+ 4 ATP direkt<br><b>= 38 ATP</b> (maximal)</div>
+  <ul>
+    <li>Oft steht <b>36 ATP</b>: Die 2 NADH aus der Glykolyse müssen erst ins Mitochondrium, das kostet in manchen Zellen etwas.</li>
+    <li>Neuere Bücher rechnen mit 2,5 bzw. 1,5 ATP und kommen auf <b>≈ 30–32 ATP</b>. <b>Nimm die Zahl aus eurem Unterricht</b> und rechne sie so vor, dann gibt’s die Punkte.</li>
+    <li><b>Aerob ≈ 36–38 ATP, Gärung 2 ATP</b> → aerob ist rund <b>18- bis 19-mal</b> ergiebiger.</li>
+  </ul>
+  <div class="box"><b>Zwei Arten, ATP zu machen</b>
+    <b>Substratkettenphosphorylierung</b>: Phosphat direkt von einem Stoff auf ADP (Glykolyse, Citratzyklus, 4 ATP).<br>
+    <b>Oxidative Phosphorylierung</b>: über Protonengradient und ATP-Synthase (Atmungskette, der Rest).</div>
+  <div class="box trap"><b>Fallen</b><ul>
+    <li>Pro <b>Glucose</b> vs. pro <b>Pyruvat</b> bzw. pro <b>Runde</b> nicht mischen. Steht in der Aufgabe „pro Glucose“: alles ab Pyruvat verdoppeln.</li></ul></div>
+</section>
+
+<!-- 6 MILCHSÄUREGÄRUNG -->
+<section class="card" id="t6">
+  <div class="sec"><span class="n" style="background:var(--red)">6</span><h2>Milchsäuregärung</h2></div>
+  <p class="kern">Ohne O₂ (anaerob), im <b>Cytoplasma</b>. Pyruvat wird zu <b>Lactat</b> (Milchsäure). Sinn: <b>NAD⁺ zurückgewinnen</b>, damit die Glykolyse weiterlaufen kann.</p>
+  <h3>Das Problem und die Lösung</h3>
+  <ol class="chain">
+    <li>Kein O₂ → Atmungskette steht → NADH wird nicht mehr entladen.</li>
+    <li>Ohne <b>NAD⁺</b> stoppt die Glykolyse, dann gäbe es gar kein ATP mehr.</li>
+    <li>Lösung: Pyruvat nimmt die Elektronen vom NADH: <b>Pyruvat + NADH + H⁺ → Lactat + NAD⁺</b> (Enzym: Lactatdehydrogenase).</li>
+    <li>NAD⁺ geht zurück in die Glykolyse, die liefert weiter <span class="atp">2 ATP</span> pro Glucose.</li>
+  </ol>
+  <div class="eq"><b>Glucose + 2 ADP + 2 Pᵢ → 2 Lactat + 2 ATP</b></div>
+  <div class="tbl"><table>
+    <tr><th></th><th>aerobe Zellatmung</th><th>Milchsäuregärung</th></tr>
+    <tr><td>O₂</td><td>ja</td><td>nein</td></tr>
+    <tr><td>Ort</td><td>Cytoplasma + Mitochondrium</td><td>nur Cytoplasma</td></tr>
+    <tr><td>Endprodukte</td><td>CO₂ + H₂O</td><td>Lactat</td></tr>
+    <tr><td>ATP pro Glucose</td><td>36–38</td><td>2</td></tr>
+    <tr><td>Tempo</td><td>langsamer</td><td>sehr schnell</td></tr>
+    <tr><td>Glucose-Abbau</td><td>vollständig</td><td>unvollständig, Lactat enthält noch viel Energie</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Wo:</b> Muskel bei Sprint/Überlastung (O₂ kommt nicht schnell genug nach), rote Blutkörperchen (keine Mitochondrien), Milchsäurebakterien (Joghurt, Sauerkraut).</li>
+    <li><b>Danach:</b> Lactat geht über das Blut zur <b>Leber</b> und wird dort mit Energie wieder zu Glucose aufgebaut. Deshalb atmet man nach dem Sprint noch schwer nach („Sauerstoffschuld“).</li>
+    <li><b>Vergleich alkoholische Gärung</b> (Hefe): Pyruvat → Ethanal + <b>CO₂</b> → <b>Ethanol</b>. Auch hier: NAD⁺ zurück, 2 ATP.</li>
+  </ul>
+  <div class="box trap"><b>Fallen</b><ul>
+    <li>Der Gärungsschritt selbst macht <b>kein ATP</b>. Die 2 ATP kommen aus der Glykolyse.</li>
+    <li>Bei der Milchsäuregärung entsteht <b>kein CO₂</b> (bei der alkoholischen schon).</li>
+    <li>Sinn der Gärung ist <b>NAD⁺-Regeneration</b>, nicht „Energie gewinnen“.</li></ul></div>
+</section>
+
+<!-- 7 VERSUCHE -->
+<section class="card" id="t7">
+  <div class="sec"><span class="n" style="background:var(--purple)">7</span><h2>Typische Transfer-Aufgaben</h2></div>
+  <p class="kern">Wenn Material kommt, fast immer eins davon. Schema: <b>Wo greift es an?</b> → <b>Was stoppt?</b> → <b>Folge für ATP</b>.</p>
+  <div class="tbl"><table>
+    <tr><th>Fall</th><th>Wirkung → Folge</th></tr>
+    <tr><td><b>Cyanid</b> (Blausäure)</td><td>blockiert <b>Komplex IV</b> → e⁻ können nicht an O₂ → kein H⁺-Gradient, kein ATP, NADH bleibt beladen → Citratzyklus stoppt → nur noch Gärung, viel zu wenig ATP → Tod in Minuten, obwohl genug O₂ da ist.</td></tr>
+    <tr><td><b>Entkoppler</b> (DNP)</td><td>macht die Innenmembran <b>durchlässig für H⁺</b> → Gradient bricht zusammen → ATP-Synthase steht, Atmungskette läuft sogar schneller (mehr O₂-Verbrauch) → Energie wird <b>Wärme</b>, Körpertemperatur steigt.</td></tr>
+    <tr><td><b>Braunes Fettgewebe</b> (Babys, Winterschläfer)</td><td>natürlicher Entkoppler (Thermogenin) → gezielt Wärme statt ATP.</td></tr>
+    <tr><td><b>Hefe mit / ohne O₂</b> (Pasteur-Effekt)</td><td>mit O₂ verbraucht Hefe <b>weniger Glucose</b>, weil sie aerob pro Glucose viel mehr ATP bekommt. Ohne O₂: viel Glucose, Ethanol + CO₂.</td></tr>
+    <tr><td><b>Sprint vs. Marathon</b></td><td>Sprint: schnell viel ATP nötig → Milchsäuregärung, Lactat steigt. Marathon: aerob, auch Fette, langsamer aber ergiebig.</td></tr>
+    <tr><td><b>Mehr Cristae</b> (z. B. Herz-, Flugmuskel)</td><td>mehr Membranfläche → mehr Atmungsketten und ATP-Synthasen → mehr ATP.</td></tr>
+  </table></div>
+  <div class="box tip"><b>Diagramm mit O₂-Verbrauch oder ATP?</b>Erst beschreiben (was steigt, fällt, ab wann), dann mit Fachbegriff erklären. Keine Zahl ohne Einheit.</div>
+</section>
+
+</div>
+
+<!-- ABFRAGE -->
+<section class="card split" id="abfrage">
+  <div class="qh"><div class="sec" style="margin:0"><span class="n" style="background:var(--yellow);color:#000">?</span><h2>Schnell-Abfrage</h2></div><button class="btn" id="zu">Alle zu</button></div>
+  <p class="kern" style="margin-top:8px">Erst selbst antworten, dann antippen.</p>
+  <div class="quiz">
+    <details><summary>Gesamtgleichung der Zellatmung?</summary><div><b>C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O</b> + Energie (ATP).</div></details>
+    <details><summary>Die vier Schritte mit Ort?</summary><div>Glykolyse: <b>Cytoplasma</b>. Ox. Decarboxylierung und Citratzyklus: <b>Matrix</b>. Atmungskette: <b>innere Mitochondrienmembran</b>.</div></details>
+    <details><summary>Wozu NAD⁺?</summary><div>Elektronen-Taxi. Nimmt bei den Oxidationen Elektronen auf (→ NADH + H⁺) und bringt sie zur <b>Atmungskette</b>.</div></details>
+    <details><summary>Bilanz der Glykolyse?</summary><div>1 Glucose → <b>2 Pyruvat</b>, <b>2 ATP netto</b> (4 − 2), <b>2 NADH + H⁺</b>, kein CO₂.</div></details>
+    <details><summary>Warum braucht die Glykolyse erst ATP?</summary><div>Glucose wird durch <b>Phosphorylierung aktiviert</b> (Investition), damit sie gespalten werden kann. Netto bleibt trotzdem ein Gewinn.</div></details>
+    <details><summary>Was heißt Substratkettenphosphorylierung?</summary><div>Ein Phosphat wird <b>direkt</b> von einem Zwischenprodukt auf ADP übertragen, ohne ATP-Synthase.</div></details>
+    <details><summary>Was passiert bei der ox. Decarboxylierung?</summary><div>Pyruvat (C₃) → <b>CO₂ ab</b>, <b>NAD⁺ → NADH + H⁺</b>, Rest an <b>Coenzym A</b> → Acetyl-CoA (C₂).</div></details>
+    <details><summary>Woher kommt das ausgeatmete CO₂?</summary><div>Aus der <b>ox. Decarboxylierung</b> (2) und dem <b>Citratzyklus</b> (4). Nicht aus der Atmungskette.</div></details>
+    <details><summary>Bilanz einer Citratzyklus-Runde?</summary><div><b>3 NADH + H⁺, 1 FADH₂, 1 ATP, 2 CO₂</b>. Pro Glucose doppelt.</div></details>
+    <details><summary>Was ist das Startmolekül, das immer wieder entsteht?</summary><div><b>Oxalacetat</b> (C₄). Es reagiert mit Acetyl-CoA zu Citrat (C₆) und wird am Ende zurückgebildet.</div></details>
+    <details><summary>Hauptaufgabe des Citratzyklus?</summary><div>Den C₂-Rest zu CO₂ abbauen und <b>NADH und FADH₂</b> für die Atmungskette liefern. ATP macht er kaum.</div></details>
+    <details><summary>Atmungskette in 3 Sätzen?</summary><div>NADH/FADH₂ geben e⁻ ab, die über die Komplexe zu <b>O₂</b> wandern. Mit der Energie werden <b>H⁺ in den Intermembranraum gepumpt</b>. Der H⁺-Rückstrom durch die <b>ATP-Synthase</b> bildet ATP.</div></details>
+    <details><summary>Rolle des O₂?</summary><div><b>Letzter Elektronenakzeptor</b>, wird zu <b>H₂O</b>. Ohne O₂ staut sich die ganze Kette.</div></details>
+    <details><summary>Was treibt die ATP-Synthase an?</summary><div>Der <b>Protonengradient</b>: H⁺ strömen vom Intermembranraum zurück in die Matrix (Chemiosmose).</div></details>
+    <details><summary>Warum bringt FADH₂ weniger ATP als NADH?</summary><div>Es gibt die e⁻ erst an <b>Komplex II</b> ab, der keine H⁺ pumpt. Weniger H⁺ gepumpt = weniger ATP (≈ 2 statt 3).</div></details>
+    <details><summary>Wozu sind die Cristae gefaltet?</summary><div><b>Oberflächenvergrößerung</b>: mehr Platz für Atmungskette und ATP-Synthase → mehr ATP.</div></details>
+    <details><summary>ATP pro Glucose aerob? Rechne vor.</summary><div>4 direkt + 10 NADH × 3 + 2 FADH₂ × 2 = <b>38</b> (oft 36, neuere Bücher ≈ 30–32).</div></details>
+    <details><summary>Warum stoppt der Citratzyklus ohne O₂, obwohl er O₂ nicht direkt braucht?</summary><div>Die Atmungskette steht, NADH wird nicht entladen → <b>kein NAD⁺</b> mehr für den Citratzyklus.</div></details>
+    <details><summary>Sinn der Milchsäuregärung?</summary><div><b>NAD⁺ regenerieren</b>, damit die Glykolyse ohne O₂ weiter 2 ATP liefert.</div></details>
+    <details><summary>Gleichung Gärungsschritt?</summary><div><b>Pyruvat + NADH + H⁺ → Lactat + NAD⁺</b></div></details>
+    <details><summary>Wie viel ATP bringt die Milchsäuregärung?</summary><div><b>2 ATP</b> pro Glucose, und die kommen aus der Glykolyse, nicht aus dem Gärungsschritt.</div></details>
+    <details><summary>Milchsäure- vs. alkoholische Gärung?</summary><div>Beide: NAD⁺ zurück, 2 ATP. Milchsäure: → <b>Lactat</b>, kein CO₂. Alkoholisch (Hefe): → <b>Ethanol + CO₂</b>.</div></details>
+    <details><summary>Wann macht dein Muskel Milchsäuregärung?</summary><div>Bei <b>Sprint/Höchstleistung</b>, wenn das Blut nicht genug O₂ nachliefert. Schnell, aber nur wenig ATP.</div></details>
+    <details><summary>Warum ist Cyanid tödlich?</summary><div>Blockiert <b>Komplex IV</b> → keine e⁻-Abgabe an O₂ → kein Gradient, kein ATP, NAD⁺ fehlt → nur Gärung, zu wenig ATP.</div></details>
+    <details><summary>Was macht ein Entkoppler wie DNP?</summary><div>H⁺ fließen ohne ATP-Synthase zurück → Gradient weg → <b>kein ATP, aber Wärme</b>, O₂-Verbrauch steigt.</div></details>
+    <details><summary>Warum braucht Hefe ohne O₂ mehr Glucose?</summary><div>Gärung bringt nur <b>2 statt ≈ 36 ATP</b> pro Glucose, also muss sie viel mehr Glucose abbauen.</div></details>
+  </div>
+</section>
+
+<p class="foot">Bio Q1 · Zellatmung · Kompaktfassung · Stand 17.12.2026</p>
+</main>
+
+<script>
+(function(){
+  var KEY="bio-zellatmung-kompakt-v1",S={};
+  try{S=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){S={}}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+  var root=document.documentElement;
+  function theme(){root.dataset.theme=S.theme||"dark"}
+  theme();
+  document.getElementById("theme").addEventListener("click",function(){S.theme=(S.theme==="light")?"dark":"light";theme();save()});
+  document.querySelectorAll("input[data-k]").forEach(function(c){
+    c.checked=!!(S.ck&&S.ck[c.dataset.k]);
+    c.addEventListener("change",function(){S.ck=S.ck||{};S.ck[c.dataset.k]=c.checked;save()});
+  });
+  document.getElementById("zu").addEventListener("click",function(){document.querySelectorAll("#abfrage details[open]").forEach(function(d){d.open=false})});
+  var links=[].slice.call(document.querySelectorAll("#jump a"));
+  links.forEach(function(a){a.addEventListener("click",function(){links.forEach(function(x){x.classList.remove("on")});a.classList.add("on")})});
+})();
+</script>
+</body>
+</html>
